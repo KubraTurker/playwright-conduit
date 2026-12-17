@@ -56,10 +56,7 @@ test('Delete article', async ({ page, request }) => {
   expect((newArticleResponse).status()).toEqual(201)
 
   await page.goto('https://conduit.bondaracademy.com/');
-  await page.getByRole('link', { name: 'Sign in' }).click()
-  await page.getByRole('textbox', { name: 'Email' }).fill('testuserktc@test.com')
-  await page.getByRole('textbox', { name: 'Password' }).fill('Welcome123')
-  await page.getByRole('button', { name: 'Sign in' }).click()
+
 
   await expect(page.locator('.preview-link h1').first()).toContainText('Test title')
   await page.getByText('Test title').click()
@@ -71,10 +68,7 @@ test('Delete article', async ({ page, request }) => {
 
 test('Create article', async ({ page, request }) => {
   await page.goto('https://conduit.bondaracademy.com/');
-  await page.getByRole('link', { name: 'Sign in' }).click()
-  await page.getByRole('textbox', { name: 'Email' }).fill('testuserktc@test.com')
-  await page.getByRole('textbox', { name: 'Password' }).fill('Welcome123')
-  await page.getByRole('button', { name: 'Sign in' }).click()
+ 
 
   await page.getByText('New Article').click()
   await page.getByRole('textbox', {name: 'Article Title'}).fill('Playwright is awesome')
